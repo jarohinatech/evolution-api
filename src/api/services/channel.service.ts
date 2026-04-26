@@ -22,12 +22,27 @@ import { v4 } from 'uuid';
 import { CacheService } from './cache.service';
 
 export class ChannelStartupService {
+  public chatwootService: ChatwootService;
+  public openaiService: OpenaiService;
+  public typebotService: TypebotService;
+  public difyService: DifyService;
+
   constructor(
     public readonly configService: ConfigService,
     public readonly eventEmitter: EventEmitter2,
     public readonly prismaRepository: PrismaRepository,
     public readonly chatwootCache: CacheService,
-  ) {}
+  ) {
+    this.chatwootService = new ChatwootService(
+      waMonitor,
+      this.configService,
+      this.prismaRepository,
+      this.chatwootCache,
+    );
+    this.openaiService = new OpenaiService(waMonitor, this.prismaRepository, this.configService);
+    this.typebotService = new TypebotService(waMonitor, this.configService, this.prismaRepository, this.openaiService);
+    this.difyService = new DifyService(waMonitor, this.prismaRepository, this.configService, this.openaiService);
+  }
 
   public readonly logger = new Logger('ChannelStartupService');
 
@@ -37,19 +52,6 @@ export class ChannelStartupService {
   public readonly localProxy: wa.LocalProxy = {};
   public readonly localSettings: wa.LocalSettings = {};
   public readonly localWebhook: wa.LocalWebHook = {};
-
-  public chatwootService = new ChatwootService(
-    waMonitor,
-    this.configService,
-    this.prismaRepository,
-    this.chatwootCache,
-  );
-
-  public openaiService = new OpenaiService(waMonitor, this.prismaRepository, this.configService);
-
-  public typebotService = new TypebotService(waMonitor, this.configService, this.prismaRepository, this.openaiService);
-
-  public difyService = new DifyService(waMonitor, this.prismaRepository, this.configService, this.openaiService);
 
   public setInstance(instance: InstanceDto) {
     this.logger.setInstance(instance.instanceName);

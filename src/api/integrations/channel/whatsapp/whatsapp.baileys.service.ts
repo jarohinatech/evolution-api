@@ -242,6 +242,7 @@ export class BaileysStartupService extends ChannelStartupService {
       onMessageReceive: this.messageHandle['messages.upsert'].bind(this), // Bind the method to the current context
     });
 
+    this.logBaileys = this.configService.get<Log>('LOG').BAILEYS;
     this.authStateProvider = new AuthStateProvider(this.providerFiles);
   }
 
@@ -249,7 +250,7 @@ export class BaileysStartupService extends ChannelStartupService {
   private readonly msgRetryCounterCache: CacheStore = new NodeCache();
   private readonly userDevicesCache: CacheStore = new NodeCache({ stdTTL: 300000, useClones: false });
   private endSession = false;
-  private logBaileys = this.configService.get<Log>('LOG').BAILEYS;
+  private logBaileys: any;
   private eventProcessingQueue: Promise<void> = Promise.resolve();
 
   // Cache TTL constants (in seconds)

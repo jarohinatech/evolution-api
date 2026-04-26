@@ -301,6 +301,7 @@ export class InstanceController {
       };
     } catch (error) {
       this.waMonitor.deleteInstance(instanceData.instanceName);
+      console.error(error);
       this.logger.error(isArray(error.message) ? error.message[0] : error.message);
       throw new BadRequestException(isArray(error.message) ? error.message[0] : error.message);
     }
