@@ -1,0 +1,160 @@
+services:
+  - type: web
+    name: evolution-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    port: 8080
+    plan: free
+    envVars:
+      # Server
+      - key: SERVER_NAME
+        value: evolution
+      - key: SERVER_TYPE
+        value: http
+      - key: SERVER_PORT
+        value: 8080
+      - key: SERVER_URL
+        value: https://evolution-api.onrender.com  # Update this after first deploy
+      - key: SERVER_DISABLE_DOCS
+        value: false
+      - key: SERVER_DISABLE_MANAGER
+        value: false
+
+      # CORS
+      - key: CORS_ORIGIN
+        value: "*"
+      - key: CORS_METHODS
+        value: POST,GET,PUT,DELETE
+      - key: CORS_CREDENTIALS
+        value: true
+
+      # Database - Supabase (set this in Render dashboard after creating Supabase project)
+      - key: DATABASE_PROVIDER
+        value: postgresql
+      - key: DATABASE_CONNECTION_URI
+        sync: false  # Set manually: postgresql://postgres:[PASSWORD]@db.[REF].supabase.co:5432/postgres
+      - key: DATABASE_SAVE_DATA_INSTANCE
+        value: true
+      - key: DATABASE_SAVE_DATA_NEW_MESSAGE
+        value: true
+      - key: DATABASE_SAVE_MESSAGE_UPDATE
+        value: true
+      - key: DATABASE_SAVE_DATA_CONTACTS
+        value: true
+      - key: DATABASE_SAVE_DATA_CHATS
+        value: true
+      - key: DATABASE_SAVE_DATA_HISTORIC
+        value: true
+      - key: DATABASE_SAVE_DATA_LABELS
+        value: true
+      - key: DATABASE_SAVE_IS_ON_WHATSAPP
+        value: true
+      - key: DATABASE_SAVE_IS_ON_WHATSAPP_DAYS
+        value: 7
+      - key: DATABASE_DELETE_MESSAGE
+        value: false
+
+      # Cache - Redis disabled (not available on free plan), using local cache
+      - key: CACHE_REDIS_ENABLED
+        value: false
+      - key: CACHE_LOCAL_ENABLED
+        value: true
+      - key: CACHE_LOCAL_TTL
+        value: 86400
+
+      # Authentication - auto-generated secure key
+      - key: AUTHENTICATION_API_KEY
+        generateValue: true
+      - key: AUTHENTICATION_EXPOSE_IN_FETCH_INSTANCES
+        value: false
+
+      # Logging
+      - key: LOG_LEVEL
+        value: ERROR,WARN,INFO,LOG
+      - key: LOG_COLOR
+        value: false
+      - key: LOG_BAILEYS
+        value: error
+
+      # Instances
+      - key: DEL_INSTANCE
+        value: false
+      - key: DEL_TEMP_INSTANCES
+        value: true
+
+      # Language
+      - key: LANGUAGE
+        value: pt-BR
+
+      # Webhook (global off by default)
+      - key: WEBHOOK_GLOBAL_ENABLED
+        value: false
+      - key: WEBHOOK_REQUEST_TIMEOUT_MS
+        value: 30000
+      - key: WEBHOOK_RETRY_MAX_ATTEMPTS
+        value: 10
+
+      # WebSocket
+      - key: WEBSOCKET_ENABLED
+        value: true
+      - key: WEBSOCKET_GLOBAL_EVENTS
+        value: false
+
+      # Message queues - all disabled on free plan
+      - key: RABBITMQ_ENABLED
+        value: false
+      - key: NATS_ENABLED
+        value: false
+      - key: SQS_ENABLED
+        value: false
+      - key: PUSHER_ENABLED
+        value: false
+
+      # Storage - S3/Minio disabled
+      - key: S3_ENABLED
+        value: false
+
+      # Integrations - all disabled by default
+      - key: TYPEBOT_ENABLED
+        value: false
+      - key: CHATWOOT_ENABLED
+        value: false
+      - key: OPENAI_ENABLED
+        value: false
+      - key: DIFY_ENABLED
+        value: false
+      - key: N8N_ENABLED
+        value: false
+      - key: EVOAI_ENABLED
+        value: false
+      - key: FLOWISE_ENABLED
+        value: false
+
+      # Session
+      - key: CONFIG_SESSION_PHONE_CLIENT
+        value: Evolution API
+      - key: CONFIG_SESSION_PHONE_NAME
+        value: Chrome
+
+      # QR Code
+      - key: QRCODE_LIMIT
+        value: 30
+      - key: QRCODE_COLOR
+        value: "#198754"
+
+      # Provider
+      - key: PROVIDER_ENABLED
+        value: false
+
+      # Metrics
+      - key: PROMETHEUS_METRICS
+        value: false
+
+      # Telemetry
+      - key: TELEMETRY_ENABLED
+        value: false
+
+      # Event Emitter
+      - key: EVENT_EMITTER_MAX_LISTENERS
+        value: 50
+
